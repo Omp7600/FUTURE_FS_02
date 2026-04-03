@@ -1,0 +1,812 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1"/>
+<title>LeadFlow — Premium CRM</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=DM+Sans:ital,wght@0,300;0,400;0,500;0,600;1,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet"/>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+:root{
+  --bg:#0a0a0b;--bg2:#111113;--bg3:#18181c;--bg4:#1e1e23;
+  --border:#2a2a32;--border2:#333340;
+  --text:#f0ede6;--text2:#8a8880;--text3:#4a4a52;
+  --gold:#c9a84c;--gold2:#e8c97a;--gold3:#f5e0a0;
+  --gold-bg:rgba(201,168,76,.08);--gold-border:rgba(201,168,76,.2);
+  --green:#22c55e;--green-bg:rgba(34,197,94,.1);
+  --yellow:#f59e0b;--yellow-bg:rgba(245,158,11,.1);
+  --red:#ef4444;--red-bg:rgba(239,68,68,.1);
+  --blue:#60a5fa;--blue-bg:rgba(96,165,250,.1);
+  --radius:14px;--radius-sm:9px;
+  --sidebar-w:230px;
+  --shadow:0 2px 16px rgba(0,0,0,.4);--shadow-lg:0 8px 40px rgba(0,0,0,.6);
+  --glow:0 0 30px rgba(201,168,76,.12);
+}
+[data-theme="light"]{
+  --bg:#f5f3ee;--bg2:#ffffff;--bg3:#f0ede6;--bg4:#e8e4dc;
+  --border:#e0dbd0;--border2:#d0cbc0;
+  --text:#1a1816;--text2:#6b6560;--text3:#b0aa9a;
+  --gold:#a07830;--gold2:#c09040;--gold3:#d0a050;
+  --gold-bg:rgba(160,120,48,.07);--gold-border:rgba(160,120,48,.2);
+  --green:#16a34a;--green-bg:rgba(22,163,74,.1);
+  --yellow:#d97706;--yellow-bg:rgba(217,119,6,.1);
+  --red:#dc2626;--red-bg:rgba(220,38,38,.1);
+  --blue:#2563eb;--blue-bg:rgba(37,99,235,.1);
+  --shadow:0 2px 12px rgba(0,0,0,.08);--shadow-lg:0 8px 32px rgba(0,0,0,.14);
+  --glow:0 0 20px rgba(160,120,48,.08);
+}
+html,body{height:100%;background:var(--bg);color:var(--text);font-family:'DM Sans',sans-serif;font-size:15px;line-height:1.5;-webkit-font-smoothing:antialiased;overflow:hidden}
+button{cursor:pointer;font-family:inherit;border:none;background:none}
+input,select,textarea{font-family:inherit}
+::-webkit-scrollbar{width:5px}
+::-webkit-scrollbar-thumb{background:var(--border2);border-radius:99px}
+body::before{content:'';position:fixed;inset:0;z-index:0;pointer-events:none;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");opacity:.45}
+
+/* LOGIN */
+#login-screen{position:fixed;inset:0;z-index:200;background:var(--bg);display:flex;align-items:center;justify-content:center;padding:1.5rem;background-image:radial-gradient(ellipse 70% 55% at 50% 0%,rgba(201,168,76,.07) 0%,transparent 70%)}
+.login-box{width:100%;max-width:400px;background:var(--bg2);border:1px solid var(--gold-border);border-radius:22px;padding:2.5rem 2.25rem;box-shadow:var(--shadow-lg),var(--glow);animation:fadeUp .5s cubic-bezier(.22,1,.36,1);position:relative;overflow:hidden}
+.login-box::before{content:'';position:absolute;top:0;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,var(--gold),transparent)}
+.logo-row{display:flex;align-items:center;gap:.75rem;margin-bottom:2rem}
+.logo-mark{width:42px;height:42px;background:linear-gradient(135deg,var(--gold),var(--gold2));border-radius:11px;display:flex;align-items:center;justify-content:center;color:#0a0a0b;font-size:1.15rem;font-weight:700;font-family:'Playfair Display',serif;box-shadow:0 4px 14px rgba(201,168,76,.35);flex-shrink:0}
+.logo-text{font-size:1.15rem;font-weight:600;font-family:'Playfair Display',serif;color:var(--text)}
+.logo-text span{color:var(--gold)}
+.login-box h2{font-size:1.5rem;font-weight:700;margin-bottom:.35rem;font-family:'Playfair Display',serif}
+.login-box>p{color:var(--text2);font-size:.875rem;margin-bottom:1.85rem}
+.lf{margin-bottom:1.1rem}
+.lf label{display:block;font-size:.7rem;font-weight:600;color:var(--gold);margin-bottom:.4rem;text-transform:uppercase;letter-spacing:.1em}
+.lf input{width:100%;padding:.78rem 1rem;border:1px solid var(--border);border-radius:var(--radius-sm);background:var(--bg3);color:var(--text);font-size:.9rem;outline:none;transition:border-color .2s,box-shadow .2s}
+.lf input:focus{border-color:var(--gold);box-shadow:0 0 0 3px rgba(201,168,76,.12)}
+.btn-login{width:100%;margin-top:.5rem;padding:.9rem;background:linear-gradient(135deg,var(--gold),var(--gold2));color:#0a0a0b;border-radius:var(--radius-sm);font-size:.92rem;font-weight:700;letter-spacing:.04em;transition:all .2s;box-shadow:0 4px 18px rgba(201,168,76,.28)}
+.btn-login:hover{transform:translateY(-1px);box-shadow:0 7px 26px rgba(201,168,76,.42)}
+.btn-login:active{opacity:.88;transform:scale(.98)}
+.login-hint{font-size:.72rem;color:var(--text3);text-align:center;margin-top:1rem}
+.login-hint code{font-family:'JetBrains Mono',monospace;background:var(--bg3);padding:.12em .45em;border-radius:5px;color:var(--text2)}
+
+/* APP SHELL */
+#app{display:none;height:100vh;position:relative;z-index:1}
+#app.visible{display:flex}
+
+/* SIDEBAR */
+.sidebar{width:var(--sidebar-w);flex-shrink:0;background:var(--bg2);border-right:1px solid var(--border);display:flex;flex-direction:column;height:100vh;overflow:hidden;position:relative}
+.sidebar::after{content:'';position:absolute;top:0;right:-1px;width:1px;height:40%;background:linear-gradient(180deg,var(--gold-border),transparent)}
+.sb-header{padding:1.4rem 1.2rem 1.1rem;border-bottom:1px solid var(--border)}
+.sb-logo{display:flex;align-items:center;gap:.6rem}
+.sb-logo-mark{width:34px;height:34px;background:linear-gradient(135deg,var(--gold),var(--gold2));border-radius:9px;display:flex;align-items:center;justify-content:center;color:#0a0a0b;font-size:.9rem;font-weight:700;font-family:'Playfair Display',serif;box-shadow:0 3px 10px rgba(201,168,76,.3);flex-shrink:0}
+.sb-logo-text{font-size:.95rem;font-weight:600;font-family:'Playfair Display',serif;color:var(--text)}
+.sb-logo-text span{color:var(--gold)}
+.sb-nav{flex:1;padding:.9rem .7rem;display:flex;flex-direction:column;gap:.1rem;overflow-y:auto}
+.sb-item{display:flex;align-items:center;gap:.7rem;padding:.65rem .85rem;border-radius:10px;font-size:.875rem;font-weight:500;color:var(--text2);cursor:pointer;transition:all .2s;position:relative;user-select:none}
+.sb-item:hover{background:var(--bg3);color:var(--text)}
+.sb-item.active{background:var(--gold-bg);color:var(--gold);font-weight:600}
+.sb-item.active::before{content:'';position:absolute;left:0;top:22%;bottom:22%;width:3px;background:var(--gold);border-radius:0 3px 3px 0}
+.sb-icon{font-size:1rem;width:20px;text-align:center;flex-shrink:0}
+.sb-footer{padding:.8rem .7rem;border-top:1px solid var(--border)}
+.sb-user{display:flex;align-items:center;gap:.6rem;padding:.6rem .85rem;border-radius:10px;background:var(--bg3);margin-bottom:.5rem}
+.sb-user-dot{width:28px;height:28px;background:linear-gradient(135deg,var(--gold),var(--gold2));border-radius:50%;display:flex;align-items:center;justify-content:center;color:#0a0a0b;font-size:.72rem;font-weight:700;flex-shrink:0}
+.sb-user-info{flex:1;min-width:0}
+.sb-user-name{font-size:.78rem;font-weight:600;color:var(--text);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sb-user-role{font-size:.65rem;color:var(--text3)}
+.sb-actions{display:flex;gap:.4rem}
+.sb-btn{flex:1;padding:.5rem;border:1px solid var(--border);border-radius:8px;font-size:.72rem;font-weight:600;color:var(--text2);background:var(--bg3);transition:all .2s;display:flex;align-items:center;justify-content:center}
+.sb-btn:hover{border-color:var(--border2);color:var(--text)}
+.sb-btn.logout:hover{border-color:var(--red);color:var(--red);background:var(--red-bg)}
+.sb-theme-btn{flex:0 0 36px;padding:.5rem;border:1px solid var(--border);border-radius:8px;font-size:.88rem;background:var(--bg3);transition:all .2s;display:flex;align-items:center;justify-content:center}
+.sb-theme-btn:hover{border-color:var(--gold-border);background:var(--gold-bg)}
+
+/* MAIN */
+.main{flex:1;display:flex;flex-direction:column;min-width:0;height:100vh;overflow:hidden}
+
+/* TOP BAR (mobile) */
+.topbar{background:rgba(17,17,19,.92);border-bottom:1px solid var(--border);padding:.7rem 1rem;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:50;backdrop-filter:blur(14px);flex-shrink:0}
+.topbar-left{display:flex;align-items:center;gap:.55rem}
+.tb-logo-mark{width:28px;height:28px;background:linear-gradient(135deg,var(--gold),var(--gold2));border-radius:7px;display:flex;align-items:center;justify-content:center;color:#0a0a0b;font-size:.78rem;font-weight:700;font-family:'Playfair Display',serif}
+.topbar-logo{font-size:.92rem;font-weight:600;font-family:'Playfair Display',serif;color:var(--text)}
+.topbar-logo span{color:var(--gold)}
+.topbar-right{display:flex;align-items:center;gap:.4rem}
+.tb-btn{width:32px;height:32px;border:1px solid var(--border);border-radius:8px;background:var(--bg3);font-size:.88rem;display:flex;align-items:center;justify-content:center;transition:all .15s}
+.tb-btn:active{transform:scale(.9)}
+.tb-user-dot{width:28px;height:28px;background:linear-gradient(135deg,var(--gold),var(--gold2));border-radius:50%;display:flex;align-items:center;justify-content:center;color:#0a0a0b;font-size:.68rem;font-weight:700;flex-shrink:0}
+.tb-logout{padding:.3rem .6rem;border:1px solid var(--border);border-radius:99px;font-size:.72rem;font-weight:500;color:var(--text2);transition:all .2s}
+.tb-logout:hover{border-color:var(--red);color:var(--red)}
+
+/* SCROLL AREA */
+.scroll-area{flex:1;overflow-y:auto;overflow-x:hidden}
+
+/* PAGES */
+.page{display:none;animation:fadeUp .25s cubic-bezier(.22,1,.36,1)}
+.page.active{display:block}
+.page-inner{padding:1.5rem 1.75rem 2rem}
+
+/* PAGE HEADER */
+.page-header{margin-bottom:1.5rem}
+.page-title{font-family:'Playfair Display',serif;font-size:1.5rem;color:var(--text);margin-bottom:.2rem}
+.page-sub{font-size:.78rem;color:var(--text3)}
+
+/* STAT CARDS */
+.stats-row{display:grid;grid-template-columns:repeat(2,1fr);gap:.7rem;margin-bottom:1.2rem}
+.stat-card{background:var(--bg2);border:1px solid var(--border);border-radius:var(--radius);padding:1.1rem 1.25rem;position:relative;overflow:hidden;transition:all .2s}
+.stat-card:hover{transform:translateY(-1px);box-shadow:var(--shadow)}
+.stat-card::after{content:'';position:absolute;inset:0;background:linear-gradient(135deg,rgba(255,255,255,.025) 0%,transparent 60%);pointer-events:none}
+.stat-card.s-total{border-color:var(--gold-border)}
+.stat-card.s-total::before{content:'';position:absolute;top:0;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,var(--gold),transparent)}
+.stat-label{font-size:.65rem;font-weight:600;color:var(--text3);text-transform:uppercase;letter-spacing:.1em;margin-bottom:.4rem}
+.stat-val{font-size:2.4rem;font-weight:700;letter-spacing:-.5px;line-height:1;font-family:'Playfair Display',serif}
+.stat-card.s-total .stat-val{color:var(--gold)}
+.stat-card.s-new   .stat-val{color:var(--blue)}
+.stat-card.s-conv  .stat-val{color:var(--green)}
+.stat-card.s-lost  .stat-val{color:var(--red)}
+.stat-emoji{position:absolute;right:1rem;top:1rem;font-size:1.4rem;opacity:.28}
+
+/* TWO COL */
+.two-col{display:grid;grid-template-columns:1fr 1fr;gap:.75rem;margin-bottom:.75rem}
+.two-col.full{grid-column:1/-1}
+
+/* CARD */
+.card{background:var(--bg2);border:1px solid var(--border);border-radius:var(--radius);padding:1.15rem 1.3rem;margin-bottom:.75rem}
+.card-title{font-size:.67rem;font-weight:700;color:var(--gold);text-transform:uppercase;letter-spacing:.1em;margin-bottom:1rem}
+
+/* BAR CHART */
+.bar-chart{display:flex;align-items:flex-end;gap:.6rem;height:88px}
+.bar-col{flex:1;display:flex;flex-direction:column;align-items:center;gap:.35rem}
+.bar-fill{width:100%;border-radius:5px 5px 0 0;min-height:4px;transition:height .7s cubic-bezier(.22,1,.36,1)}
+.bar-label{font-size:.58rem;color:var(--text3);font-weight:600;text-transform:uppercase}
+.bar-val{font-size:.66rem;color:var(--text2);font-family:'JetBrains Mono',monospace}
+
+/* DONUT */
+.donut-row{display:flex;align-items:center;gap:1.25rem}
+.donut-legend{flex:1}
+.donut-item{display:flex;align-items:center;gap:.5rem;margin-bottom:.45rem;font-size:.76rem}
+.donut-dot{width:8px;height:8px;border-radius:50%;flex-shrink:0}
+.donut-name{color:var(--text2);flex:1}
+.donut-pct{color:var(--text);font-weight:600;font-family:'JetBrains Mono',monospace;font-size:.7rem}
+
+/* SECTION TITLE */
+.sec-title{font-size:.67rem;font-weight:700;color:var(--gold);text-transform:uppercase;letter-spacing:.1em;margin:.9rem 0 .6rem;display:flex;align-items:center;justify-content:space-between}
+.sec-count{color:var(--text3);font-weight:500}
+
+/* LEAD CARD */
+.lead-card{background:var(--bg2);border:1px solid var(--border);border-radius:var(--radius);padding:1rem 1.1rem;margin-bottom:.6rem;display:flex;flex-direction:column;gap:.5rem;transition:all .2s;animation:fadeUp .22s cubic-bezier(.22,1,.36,1);position:relative;overflow:hidden}
+.lead-card:hover{border-color:var(--border2);box-shadow:var(--shadow);transform:translateY(-1px)}
+.lead-card.has-reminder::after{content:'🔔';position:absolute;right:.65rem;top:.65rem;font-size:.58rem;background:var(--gold-bg);border:1px solid var(--gold-border);border-radius:99px;padding:.12em .45em;line-height:1.5;pointer-events:none}
+.lc-top{display:flex;align-items:flex-start;justify-content:space-between;gap:.5rem}
+.lc-name{font-size:.95rem;font-weight:600;color:var(--text)}
+.lc-company{font-size:.75rem;color:var(--text2);margin-top:.06rem}
+.lc-email,.lc-phone{font-size:.75rem;color:var(--text2)}
+.lc-phone{font-family:'JetBrains Mono',monospace}
+.lc-notes{font-size:.73rem;color:var(--text3);font-style:italic;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lc-meta{display:flex;align-items:center;gap:.4rem;flex-wrap:wrap}
+.lc-actions{display:flex;gap:.3rem;flex-shrink:0}
+.btn-icon{width:28px;height:28px;border:1px solid var(--border);border-radius:7px;display:flex;align-items:center;justify-content:center;font-size:.78rem;background:var(--bg3);transition:all .15s}
+.btn-icon:hover{border-color:var(--border2);transform:scale(1.06)}
+.btn-icon:active{transform:scale(.88)}
+.btn-icon.del:hover{background:var(--red-bg);border-color:var(--red)}
+
+/* BADGES */
+.badge{display:inline-flex;align-items:center;gap:.3rem;padding:.18em .55em;border-radius:99px;font-size:.64rem;font-weight:700;text-transform:uppercase;letter-spacing:.06em}
+.badge::before{content:'';width:4px;height:4px;border-radius:50%;background:currentColor;flex-shrink:0}
+.b-new{background:var(--blue-bg);color:var(--blue)}
+.b-contacted{background:var(--yellow-bg);color:var(--yellow)}
+.b-converted{background:var(--green-bg);color:var(--green)}
+.b-lost{background:var(--red-bg);color:var(--red)}
+.source-tag{display:inline-block;padding:.18em .5em;border-radius:6px;font-size:.6rem;font-weight:600;background:var(--bg4);color:var(--text3);border:1px solid var(--border);text-transform:uppercase;letter-spacing:.05em}
+.status-sel{border:none;outline:none;padding:.18em .5em;border-radius:99px;font-size:.64rem;font-weight:700;text-transform:uppercase;letter-spacing:.06em;cursor:pointer;-webkit-appearance:none;appearance:none;font-family:inherit}
+.status-sel.New{background:var(--blue-bg);color:var(--blue)}
+.status-sel.Contacted{background:var(--yellow-bg);color:var(--yellow)}
+.status-sel.Converted{background:var(--green-bg);color:var(--green)}
+.status-sel.Lost{background:var(--red-bg);color:var(--red)}
+
+/* SEARCH */
+.search-bar{display:flex;gap:.5rem;margin-bottom:.75rem}
+.search-wrap{position:relative;flex:1}
+.search-wrap input{width:100%;padding:.68rem .9rem .68rem 2.2rem;border:1px solid var(--border);border-radius:var(--radius-sm);background:var(--bg2);color:var(--text);font-size:.875rem;outline:none;transition:border-color .2s,box-shadow .2s}
+.search-wrap input:focus{border-color:var(--gold);box-shadow:0 0 0 3px rgba(201,168,76,.08)}
+.search-icon{position:absolute;left:.75rem;top:50%;transform:translateY(-50%);font-size:.88rem;pointer-events:none;opacity:.35}
+.filter-sel{padding:.68rem .8rem;border:1px solid var(--border);border-radius:var(--radius-sm);background:var(--bg2);color:var(--text);font-size:.8rem;outline:none;cursor:pointer;transition:border-color .2s}
+.filter-sel:focus{border-color:var(--gold)}
+.btn-export{display:inline-flex;align-items:center;gap:.4rem;padding:.58rem 1rem;border:1px solid var(--gold-border);border-radius:var(--radius-sm);background:var(--gold-bg);color:var(--gold);font-size:.78rem;font-weight:600;transition:all .2s}
+.btn-export:hover{background:rgba(201,168,76,.15);box-shadow:0 0 14px rgba(201,168,76,.15)}
+.btn-export:active{opacity:.8;transform:scale(.97)}
+
+/* FAB */
+.fab{position:fixed;z-index:60;width:52px;height:52px;border-radius:50%;background:linear-gradient(135deg,var(--gold),var(--gold2));color:#0a0a0b;font-size:1.6rem;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 20px rgba(201,168,76,.4);transition:transform .2s;animation:fabPulse 3s ease-in-out infinite}
+@keyframes fabPulse{0%,100%{box-shadow:0 4px 20px rgba(201,168,76,.38),0 0 0 0 rgba(201,168,76,0)}50%{box-shadow:0 6px 28px rgba(201,168,76,.55),0 0 0 8px rgba(201,168,76,0)}}
+.fab:active{transform:scale(.92)}
+
+/* BOTTOM NAV */
+.bottom-nav{position:fixed;bottom:0;left:0;right:0;z-index:50;background:rgba(17,17,19,.96);border-top:1px solid var(--border);display:flex;padding-bottom:env(safe-area-inset-bottom);backdrop-filter:blur(14px)}
+.bnav-item{flex:1;display:flex;flex-direction:column;align-items:center;gap:.18rem;padding:.6rem .5rem .45rem;font-size:.58rem;font-weight:600;color:var(--text3);text-transform:uppercase;letter-spacing:.06em;transition:color .2s;position:relative;cursor:pointer}
+.bnav-item.active{color:var(--gold)}
+.bnav-item.active::before{content:'';position:absolute;top:0;left:22%;right:22%;height:2px;background:linear-gradient(90deg,transparent,var(--gold),transparent);border-radius:99px}
+.bnav-icon{font-size:1.15rem;line-height:1}
+
+/* EMPTY */
+.empty{text-align:center;padding:3rem 1rem;color:var(--text3)}
+.empty-icon{font-size:2.5rem;margin-bottom:.75rem;opacity:.25}
+.empty h3{font-size:.9rem;color:var(--text2);margin-bottom:.3rem;font-weight:600}
+.empty p{font-size:.8rem}
+
+/* SHEETS */
+.sheet-overlay{position:fixed;inset:0;z-index:300;background:rgba(0,0,0,.65);opacity:0;pointer-events:none;transition:opacity .25s;display:flex;align-items:flex-end;backdrop-filter:blur(4px)}
+.sheet-overlay.open{opacity:1;pointer-events:all}
+.sheet{width:100%;background:var(--bg2);border-radius:20px 20px 0 0;max-height:92vh;overflow-y:auto;transform:translateY(100%);transition:transform .3s cubic-bezier(.32,0,.67,0);padding-bottom:env(safe-area-inset-bottom);border-top:1px solid var(--gold-border);position:relative}
+.sheet::before{content:'';position:absolute;top:0;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,var(--gold),transparent)}
+.sheet-overlay.open .sheet{transform:none}
+.sheet-handle{width:38px;height:3px;background:var(--border2);border-radius:99px;margin:12px auto 0}
+.sheet-header{padding:.95rem 1.25rem .75rem;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--border)}
+.sheet-title{font-size:1rem;font-weight:700;font-family:'Playfair Display',serif;color:var(--text)}
+.sheet-close{width:28px;height:28px;border-radius:50%;background:var(--bg3);color:var(--text2);font-size:.95rem;display:flex;align-items:center;justify-content:center;transition:all .15s}
+.sheet-close:hover{background:var(--red-bg);color:var(--red)}
+.sheet-body{padding:1.1rem 1.25rem}
+.sheet-footer{padding:.85rem 1.25rem;border-top:1px solid var(--border);display:flex;gap:.6rem}
+.field{margin-bottom:1rem}
+.field label{display:block;font-size:.68rem;font-weight:600;color:var(--gold);margin-bottom:.4rem;text-transform:uppercase;letter-spacing:.09em}
+.field input,.field select,.field textarea{width:100%;padding:.7rem 1rem;border:1px solid var(--border);border-radius:var(--radius-sm);background:var(--bg3);color:var(--text);font-size:.9rem;outline:none;transition:border-color .2s,box-shadow .2s}
+.field input:focus,.field select:focus,.field textarea:focus{border-color:var(--gold);box-shadow:0 0 0 3px rgba(201,168,76,.1)}
+.field textarea{resize:none;height:80px;line-height:1.5}
+.field-err{font-size:.7rem;color:var(--red);margin-top:.25rem}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:.75rem}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.4rem;padding:.72rem 1.25rem;border-radius:var(--radius-sm);font-size:.875rem;font-weight:600;transition:all .15s;flex:1}
+.btn:active{transform:scale(.97)}
+.btn-solid{background:linear-gradient(135deg,var(--gold),var(--gold2));color:#0a0a0b;box-shadow:0 4px 14px rgba(201,168,76,.22)}
+.btn-solid:hover{box-shadow:0 6px 22px rgba(201,168,76,.38)}
+.btn-outline{background:transparent;border:1px solid var(--border);color:var(--text2)}
+.btn-outline:hover{border-color:var(--border2);color:var(--text)}
+.btn-del{background:var(--red-bg);border:1px solid var(--red);color:var(--red)}
+.confirm-body{text-align:center;padding:1.75rem 1.25rem 1rem}
+.confirm-emoji{font-size:2.5rem;margin-bottom:.75rem}
+.confirm-msg{color:var(--text2);font-size:.875rem;line-height:1.6}
+.confirm-name{color:var(--text);font-weight:700}
+
+/* TOAST */
+#toast-box{position:fixed;top:1rem;left:50%;transform:translateX(-50%);z-index:999;display:flex;flex-direction:column;gap:.4rem;align-items:center;pointer-events:none;width:90%;max-width:340px}
+.toast{width:100%;padding:.72rem 1rem;border-radius:var(--radius-sm);font-size:.8rem;font-weight:600;text-align:center;box-shadow:var(--shadow-lg);animation:toastPop .3s cubic-bezier(.22,1,.36,1);pointer-events:all;backdrop-filter:blur(8px)}
+.toast.ok{background:var(--green-bg);color:var(--green);border:1px solid rgba(34,197,94,.3)}
+.toast.err{background:var(--red-bg);color:var(--red);border:1px solid rgba(239,68,68,.3)}
+.toast.inf{background:var(--bg2);color:var(--text);border:1px solid var(--border)}
+.toast.gold{background:var(--gold-bg);color:var(--gold);border:1px solid var(--gold-border)}
+
+/* TIMELINE */
+.tl-item{display:flex;gap:.6rem;align-items:flex-start;padding:.35rem 0;font-size:.73rem;color:var(--text2);position:relative}
+.tl-item:not(:last-child)::before{content:'';position:absolute;left:6px;top:16px;bottom:-6px;width:1px;background:var(--border)}
+.tl-dot{width:13px;height:13px;border-radius:50%;flex-shrink:0;margin-top:2px;border:2px solid var(--border);background:var(--bg3)}
+.tl-dot.status{background:var(--gold);border-color:var(--gold)}
+.tl-dot.created{background:var(--blue);border-color:var(--blue)}
+.tl-dot.note{background:var(--bg4);border-color:var(--border2)}
+.tl-content{flex:1}
+.tl-action{font-weight:600;color:var(--text);font-size:.74rem}
+.tl-time{color:var(--text3);font-size:.65rem;font-family:'JetBrains Mono',monospace}
+
+/* ANALYTICS */
+.analytics-grid{display:grid;grid-template-columns:1fr 1fr;gap:.75rem;margin-bottom:.75rem}
+.analytics-card{background:var(--bg2);border:1px solid var(--border);border-radius:var(--radius);padding:1.1rem 1.2rem}
+.analytics-card.full{grid-column:1/-1}
+.ac-title{font-size:.65rem;font-weight:700;color:var(--gold);text-transform:uppercase;letter-spacing:.1em;margin-bottom:.75rem}
+.big-num{font-size:2.2rem;font-weight:700;font-family:'Playfair Display',serif}
+.big-sub{font-size:.7rem;color:var(--text3);margin-top:.2rem}
+.activity-card{background:var(--bg2);border:1px solid var(--border);border-radius:var(--radius);padding:1rem 1.1rem;margin-bottom:.6rem}
+.act-lead-name{font-size:.85rem;font-weight:600;color:var(--text);margin-bottom:.5rem;display:flex;align-items:center;gap:.5rem}
+
+/* ANIMATIONS */
+@keyframes fadeUp{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@keyframes toastPop{from{opacity:0;transform:translateY(-8px) scale(.95)}to{opacity:1;transform:none}}
+
+/* ============================================================
+   MOBILE (<900px): bottom nav, topbar, no sidebar
+   ============================================================ */
+@media(max-width:899px){
+  .sidebar{display:none}
+  .topbar{display:flex}
+  .bottom-nav{display:flex}
+  .fab{right:1.25rem;bottom:5.5rem}
+  .page-inner{padding:1rem 1rem 6rem}
+  .stats-row{grid-template-columns:1fr 1fr}
+  .two-col{grid-template-columns:1fr}
+  .analytics-grid{grid-template-columns:1fr}
+  .analytics-card.full{grid-column:auto}
+  .page-title{font-size:1.2rem}
+  .stat-val{font-size:2rem}
+}
+/* Tablet mid */
+@media(min-width:600px) and (max-width:899px){
+  .stats-row{grid-template-columns:repeat(4,1fr)}
+  .two-col{grid-template-columns:1fr 1fr}
+  .analytics-grid{grid-template-columns:1fr 1fr}
+  .analytics-card.full{grid-column:1/-1}
+}
+
+/* ============================================================
+   DESKTOP (≥900px): sidebar, no topbar/bottom-nav
+   ============================================================ */
+@media(min-width:900px){
+  .topbar{display:none}
+  .bottom-nav{display:none}
+  .fab{right:2rem;bottom:2rem}
+  .page-inner{padding:2rem 2.5rem}
+  .stats-row{grid-template-columns:repeat(4,1fr)}
+  .two-col{grid-template-columns:1fr 1fr}
+  .analytics-grid{grid-template-columns:1fr 1fr}
+  .sidebar{display:flex}
+  .sheet-overlay{align-items:center}
+  .sheet{max-width:520px;margin:0 auto;border-radius:20px;align-self:center}
+  .sheet-handle{display:none}
+  .stat-val{font-size:2.4rem}
+}
+@media(min-width:900px) and (max-width:1100px){
+  :root{--sidebar-w:200px}
+  .page-inner{padding:1.5rem 1.75rem}
+  .sb-item{font-size:.82rem}
+}
+</style>
+</head>
+<body>
+<div id="toast-box"></div>
+
+<!-- LOGIN -->
+<div id="login-screen">
+  <div class="login-box">
+    <div class="logo-row"><div class="logo-mark">L</div><div class="logo-text">LeadFlow <span>CRM</span></div></div>
+    <h2>Welcome back</h2>
+    <p>Sign in to your premium workspace</p>
+    <div class="lf"><label>Username</label><input type="text" id="u" placeholder="admin" autocomplete="username"/></div>
+    <div class="lf"><label>Password</label><input type="password" id="p" placeholder="••••••••" autocomplete="current-password"/></div>
+    <button class="btn-login" onclick="doLogin()">Sign In →</button>
+    <p class="login-hint">Demo: <code>admin</code> / <code>1234</code></p>
+  </div>
+</div>
+
+<!-- APP -->
+<div id="app">
+  <!-- SIDEBAR (desktop) -->
+  <div class="sidebar">
+    <div class="sb-header">
+      <div class="sb-logo"><div class="sb-logo-mark">L</div><div class="sb-logo-text">LeadFlow <span>CRM</span></div></div>
+    </div>
+    <nav class="sb-nav">
+      <div class="sb-item active" id="sb-dashboard" onclick="goPage('dashboard')"><span class="sb-icon">🏠</span>Dashboard</div>
+      <div class="sb-item" id="sb-leads" onclick="goPage('leads')"><span class="sb-icon">👥</span>All Leads</div>
+      <div class="sb-item" id="sb-analytics" onclick="goPage('analytics')"><span class="sb-icon">📊</span>Analytics</div>
+      <div class="sb-item" id="sb-activity" onclick="goPage('activity')"><span class="sb-icon">📝</span>Activity</div>
+    </nav>
+    <div class="sb-footer">
+      <div class="sb-user">
+        <div class="sb-user-dot" id="sb-u-dot">A</div>
+        <div class="sb-user-info"><div class="sb-user-name" id="sb-u-name">Admin</div><div class="sb-user-role">Administrator</div></div>
+      </div>
+      <div class="sb-actions">
+        <button class="sb-theme-btn" id="theme-btn-sb" onclick="toggleTheme()" title="Toggle theme">🌙</button>
+        <button class="sb-btn logout" onclick="doLogout()">Sign Out</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MAIN -->
+  <div class="main">
+    <!-- Top Bar (mobile) -->
+    <div class="topbar">
+      <div class="topbar-left"><div class="tb-logo-mark">L</div><div class="topbar-logo">LeadFlow <span>CRM</span></div></div>
+      <div class="topbar-right">
+        <button class="tb-btn" id="theme-btn-tb" onclick="toggleTheme()">🌙</button>
+        <div class="tb-user-dot" id="tb-u-dot">A</div>
+        <button class="tb-logout" onclick="doLogout()">Out</button>
+      </div>
+    </div>
+
+    <!-- Scroll Area -->
+    <div class="scroll-area" id="scroll-area">
+
+      <!-- Dashboard -->
+      <div class="page active" id="pg-dashboard">
+        <div class="page-inner">
+          <div class="page-header">
+            <div class="page-title">Good day, <span id="dash-user" style="color:var(--gold)">Admin</span></div>
+            <div class="page-sub" id="dash-date"></div>
+          </div>
+          <div class="stats-row">
+            <div class="stat-card s-total"><div class="stat-label">Total Leads</div><div class="stat-val" id="s-total">0</div><div class="stat-emoji">🎯</div></div>
+            <div class="stat-card s-new"><div class="stat-label">New</div><div class="stat-val" id="s-new">0</div><div class="stat-emoji">✨</div></div>
+            <div class="stat-card s-conv"><div class="stat-label">Converted</div><div class="stat-val" id="s-conv">0</div><div class="stat-emoji">✅</div></div>
+            <div class="stat-card s-lost"><div class="stat-label">Lost</div><div class="stat-val" id="s-lost">0</div><div class="stat-emoji">❌</div></div>
+          </div>
+          <div class="two-col">
+            <div class="card"><div class="card-title">📊 Status Distribution</div><div class="bar-chart" id="bar-chart"></div></div>
+            <div class="card"><div class="card-title">📡 Lead Sources</div><div class="donut-row"><canvas id="donut-canvas" width="90" height="90" style="flex-shrink:0"></canvas><div class="donut-legend" id="donut-legend"></div></div></div>
+          </div>
+          <div class="sec-title">🔔 Upcoming Reminders</div>
+          <div id="reminder-list"></div>
+          <div class="sec-title">Recent Leads <span class="sec-count" id="rc-count"></span></div>
+          <div id="recent-list"></div>
+        </div>
+      </div>
+
+      <!-- Leads -->
+      <div class="page" id="pg-leads">
+        <div class="page-inner">
+          <div class="page-header"><div class="page-title">All Leads</div><div class="page-sub">Manage and track your pipeline</div></div>
+          <div class="search-bar">
+            <div class="search-wrap"><span class="search-icon">🔍</span><input type="search" id="srch" placeholder="Search name, email, company…" oninput="onSearch()"/></div>
+            <select class="filter-sel" id="flt" onchange="renderLeads()"><option value="">All Status</option><option>New</option><option>Contacted</option><option>Converted</option><option>Lost</option></select>
+          </div>
+          <div style="display:flex;justify-content:flex-end;margin-bottom:.75rem"><button class="btn-export" onclick="exportCSV()">📤 Export CSV</button></div>
+          <div id="leads-list"></div>
+        </div>
+      </div>
+
+      <!-- Analytics -->
+      <div class="page" id="pg-analytics">
+        <div class="page-inner">
+          <div class="page-header"><div class="page-title">Analytics</div><div class="page-sub">Pipeline insights & performance</div></div>
+          <div class="analytics-grid">
+            <div class="analytics-card"><div class="ac-title">Conversion Rate</div><div class="big-num" id="an-convrate" style="color:var(--green)">0%</div><div class="big-sub">of all leads converted</div></div>
+            <div class="analytics-card"><div class="ac-title">Active Pipeline</div><div class="big-num" id="an-active" style="color:var(--blue)">0</div><div class="big-sub">New + Contacted</div></div>
+            <div class="analytics-card full"><div class="ac-title">Monthly Trend — Last 6 Months</div><canvas id="trend-canvas" height="90" style="width:100%;display:block"></canvas></div>
+            <div class="analytics-card full"><div class="ac-title">Source Performance</div><div id="source-perf"></div></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Activity -->
+      <div class="page" id="pg-activity">
+        <div class="page-inner">
+          <div class="page-header"><div class="page-title">Activity</div><div class="page-sub">Full timeline across all leads</div></div>
+          <div id="activity-list"></div>
+        </div>
+      </div>
+
+    </div><!-- /scroll-area -->
+  </div><!-- /main -->
+
+  <!-- FAB -->
+  <button class="fab" onclick="openSheet()" title="Add Lead">+</button>
+
+  <!-- Bottom Nav (mobile) -->
+  <div class="bottom-nav">
+    <div class="bnav-item active" id="bn-dashboard" onclick="goPage('dashboard')"><div class="bnav-icon">🏠</div>Home</div>
+    <div class="bnav-item" id="bn-leads" onclick="goPage('leads')"><div class="bnav-icon">👥</div>Leads</div>
+    <div class="bnav-item" id="bn-analytics" onclick="goPage('analytics')"><div class="bnav-icon">📊</div>Analytics</div>
+    <div class="bnav-item" id="bn-activity" onclick="goPage('activity')"><div class="bnav-icon">📝</div>Activity</div>
+  </div>
+</div><!-- /app -->
+
+<!-- ADD/EDIT SHEET -->
+<div class="sheet-overlay" id="lead-sheet" onclick="sheetBgClick(event)">
+  <div class="sheet">
+    <div class="sheet-handle"></div>
+    <div class="sheet-header"><span class="sheet-title" id="sheet-title">Add Lead</span><button class="sheet-close" onclick="closeSheet()">✕</button></div>
+    <div class="sheet-body">
+      <input type="hidden" id="f-id"/>
+      <div class="form-row">
+        <div class="field"><label>Name *</label><input type="text" id="f-name" placeholder="Jane Doe"/><div class="field-err" id="e-name"></div></div>
+        <div class="field"><label>Company</label><input type="text" id="f-company" placeholder="Acme Ltd"/></div>
+      </div>
+      <div class="form-row">
+        <div class="field"><label>Email *</label><input type="email" id="f-email" placeholder="jane@example.com"/><div class="field-err" id="e-email"></div></div>
+        <div class="field"><label>Phone *</label><input type="tel" id="f-phone" placeholder="+91 98765 43210"/><div class="field-err" id="e-phone"></div></div>
+      </div>
+      <div class="form-row">
+        <div class="field"><label>Source</label><select id="f-source"><option>Website</option><option>Referral</option><option>LinkedIn</option><option>Cold Email</option><option>Event</option><option>Other</option></select></div>
+        <div class="field"><label>Status</label><select id="f-status"><option>New</option><option>Contacted</option><option>Converted</option><option>Lost</option></select></div>
+      </div>
+      <div class="field"><label>Notes</label><textarea id="f-notes" placeholder="Any notes about this lead…"></textarea></div>
+    </div>
+    <div class="sheet-footer"><button class="btn btn-outline" onclick="closeSheet()">Cancel</button><button class="btn btn-solid" onclick="saveLead()">Save Lead</button></div>
+  </div>
+</div>
+
+<!-- CONFIRM -->
+<div class="sheet-overlay" id="confirm-sheet" onclick="confirmBgClick(event)">
+  <div class="sheet">
+    <div class="sheet-handle"></div>
+    <div class="confirm-body"><div class="confirm-emoji">🗑️</div><p class="confirm-msg">Delete <span class="confirm-name" id="c-name"></span>?<br/>This cannot be undone.</p></div>
+    <div class="sheet-footer"><button class="btn btn-outline" onclick="closeConfirm()">Cancel</button><button class="btn btn-del" id="c-ok">Delete</button></div>
+  </div>
+</div>
+
+<!-- TIMELINE -->
+<div class="sheet-overlay" id="timeline-sheet" onclick="tlBgClick(event)">
+  <div class="sheet">
+    <div class="sheet-handle"></div>
+    <div class="sheet-header"><span class="sheet-title" id="tl-lead-name">Timeline</span><button class="sheet-close" onclick="closeTimeline()">✕</button></div>
+    <div class="sheet-body" id="tl-body"></div>
+  </div>
+</div>
+
+<!-- REMINDER -->
+<div class="sheet-overlay" id="reminder-sheet" onclick="remBgClick(event)">
+  <div class="sheet">
+    <div class="sheet-handle"></div>
+    <div class="sheet-header"><span class="sheet-title">Set Reminder 🔔</span><button class="sheet-close" onclick="closeReminder()">✕</button></div>
+    <div class="sheet-body">
+      <p style="font-size:.82rem;color:var(--text2);margin-bottom:1.1rem">Follow-up for <strong id="rem-lead-name" style="color:var(--text)"></strong></p>
+      <div class="field"><label>Date & Time</label><input type="datetime-local" id="rem-datetime"/></div>
+      <div class="field"><label>Note</label><input type="text" id="rem-note" placeholder="e.g. Follow up on proposal…"/></div>
+    </div>
+    <div class="sheet-footer"><button class="btn btn-outline" onclick="closeReminder()">Cancel</button><button class="btn btn-solid" onclick="saveReminder()">Set Reminder 🔔</button></div>
+  </div>
+</div>
+
+<script>
+const STORAGE_KEY='lf_crm_v2',AUTH_KEY='lf_auth';
+const DEFAULT_USER={username:'admin',password:'1234',name:'Admin',initials:'A'};
+let leads=[],currentUser=null,deletingId=null,searchTimer=null,reminderLeadId=null,isDark=true;
+
+function loadData(){try{leads=JSON.parse(localStorage.getItem(STORAGE_KEY))||[];}catch{leads=[];}if(!leads.length)leads=getSampleLeads();}
+function saveData(){localStorage.setItem(STORAGE_KEY,JSON.stringify(leads));}
+function getSampleLeads(){
+  const n=Date.now();
+  return [
+    {id:uid(),name:'Riya Sharma',email:'riya@techcorp.in',phone:'+91 98765 43210',company:'TechCorp',source:'Website',status:'New',notes:'Interested in enterprise plan.',createdAt:n-5*864e5,timeline:[{type:'created',time:n-5*864e5,text:'Lead created'}]},
+    {id:uid(),name:'Arjun Mehta',email:'arjun@pixelstudio.io',phone:'+91 77001 23456',company:'Pixel Studio',source:'Referral',status:'Contacted',notes:'Demo scheduled for Tuesday.',createdAt:n-3*864e5,timeline:[{type:'created',time:n-3*864e5,text:'Lead created'},{type:'status',time:n-2*864e5,text:'Status → Contacted'}]},
+    {id:uid(),name:'Priya Nair',email:'priya@finwise.com',phone:'+91 88122 98765',company:'FinWise',source:'LinkedIn',status:'Converted',notes:'Closed — Annual Pro plan.',createdAt:n-10*864e5,timeline:[{type:'created',time:n-10*864e5,text:'Lead created'},{type:'status',time:n-7*864e5,text:'Status → Converted'}]},
+    {id:uid(),name:'Karan Verma',email:'karan@growthly.co',phone:'+91 91234 56780',company:'Growthly',source:'Cold Email',status:'Lost',notes:'Went with competitor.',createdAt:n-15*864e5,timeline:[{type:'created',time:n-15*864e5,text:'Lead created'},{type:'status',time:n-10*864e5,text:'Status → Lost'}]},
+    {id:uid(),name:'Sneha Patel',email:'sneha@designlabs.in',phone:'+91 70012 34567',company:'DesignLabs',source:'Website',status:'New',notes:'Downloaded whitepaper.',createdAt:n-864e5,timeline:[{type:'created',time:n-864e5,text:'Lead created'}],reminder:{dt:new Date(n+2*864e5).toISOString().slice(0,16),note:'Send follow-up email'}},
+    {id:uid(),name:'Vikram Singh',email:'vikram@cloudify.io',phone:'+91 80001 11223',company:'Cloudify',source:'Event',status:'Contacted',notes:'Met at SaaS conference.',createdAt:n-7*864e5,timeline:[{type:'created',time:n-7*864e5,text:'Lead created'},{type:'status',time:n-6*864e5,text:'Status → Contacted'},{type:'note',time:n-4*864e5,text:'Product demo shown at conference.'}]},
+    {id:uid(),name:'Meera Joshi',email:'meera@brandcraft.in',phone:'+91 99887 76655',company:'BrandCraft',source:'LinkedIn',status:'New',notes:'Needs custom branding package.',createdAt:n-2*864e5,timeline:[{type:'created',time:n-2*864e5,text:'Lead created'}]},
+  ];
+}
+
+function uid(){return 'l_'+Math.random().toString(36).slice(2,10)+Date.now().toString(36);}
+function esc(s){return String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
+function timeAgo(ts){const s=Math.floor((Date.now()-ts)/1000);if(s<60)return 'just now';if(s<3600)return Math.floor(s/60)+'m ago';if(s<86400)return Math.floor(s/3600)+'h ago';return Math.floor(s/86400)+'d ago';}
+function fmtDt(str){if(!str)return '';const d=new Date(str);return d.toLocaleDateString('en-IN',{day:'numeric',month:'short',year:'numeric'})+' '+d.toLocaleTimeString('en-IN',{hour:'2-digit',minute:'2-digit'});}
+function badgeClass(s){return {New:'b-new',Contacted:'b-contacted',Converted:'b-converted',Lost:'b-lost'}[s]||'b-new';}
+
+function toast(msg,type='inf'){const el=document.createElement('div');el.className=`toast ${type}`;el.textContent=msg;document.getElementById('toast-box').appendChild(el);setTimeout(()=>{el.style.opacity='0';el.style.transition='opacity .3s';setTimeout(()=>el.remove(),300);},2400);}
+
+function toggleTheme(){isDark=!isDark;document.documentElement.setAttribute('data-theme',isDark?'dark':'light');const ic=isDark?'🌙':'☀️';document.getElementById('theme-btn-sb').textContent=ic;document.getElementById('theme-btn-tb').textContent=ic;localStorage.setItem('lf_theme',isDark?'dark':'light');setTimeout(renderCharts,50);}
+function initTheme(){const s=localStorage.getItem('lf_theme')||'dark';isDark=s==='dark';document.documentElement.setAttribute('data-theme',isDark?'dark':'light');const ic=isDark?'🌙':'☀️';document.getElementById('theme-btn-sb').textContent=ic;document.getElementById('theme-btn-tb').textContent=ic;}
+
+function doLogin(){const u=document.getElementById('u').value.trim(),p=document.getElementById('p').value.trim();if(!u||!p){toast('Enter credentials','err');return;}if(u!==DEFAULT_USER.username||p!==DEFAULT_USER.password){toast('Wrong credentials ❌','err');return;}currentUser=DEFAULT_USER;localStorage.setItem(AUTH_KEY,'1');bootApp();}
+document.getElementById('p').addEventListener('keydown',e=>{if(e.key==='Enter')doLogin();});
+document.getElementById('u').addEventListener('keydown',e=>{if(e.key==='Enter')doLogin();});
+function doLogout(){localStorage.removeItem(AUTH_KEY);currentUser=null;document.getElementById('app').classList.remove('visible');document.getElementById('login-screen').style.display='flex';toast('Signed out','inf');}
+function tryAutoLogin(){if(localStorage.getItem(AUTH_KEY)){currentUser=DEFAULT_USER;bootApp();}}
+function bootApp(){
+  document.getElementById('login-screen').style.display='none';
+  document.getElementById('app').classList.add('visible');
+  ['sb-u-dot','tb-u-dot'].forEach(id=>{const el=document.getElementById(id);if(el)el.textContent=currentUser.initials;});
+  const sn=document.getElementById('sb-u-name');if(sn)sn.textContent=currentUser.name;
+  document.getElementById('dash-user').textContent=currentUser.name;
+  document.getElementById('dash-date').textContent=new Date().toLocaleDateString('en-IN',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
+  initTheme();loadData();renderDashboard();checkReminders();
+}
+
+let currentPage='dashboard';
+function goPage(page){
+  currentPage=page;
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  document.getElementById(`pg-${page}`).classList.add('active');
+  document.querySelectorAll('.bnav-item').forEach(b=>b.classList.remove('active'));
+  const bn=document.getElementById(`bn-${page}`);if(bn)bn.classList.add('active');
+  document.querySelectorAll('.sb-item').forEach(b=>b.classList.remove('active'));
+  const sb=document.getElementById(`sb-${page}`);if(sb)sb.classList.add('active');
+  document.getElementById('scroll-area').scrollTop=0;
+  if(page==='dashboard')renderDashboard();
+  if(page==='leads')renderLeads();
+  if(page==='analytics')renderAnalytics();
+  if(page==='activity')renderActivity();
+}
+
+function renderDashboard(){
+  document.getElementById('s-total').textContent=leads.length;
+  document.getElementById('s-new').textContent=leads.filter(l=>l.status==='New').length;
+  document.getElementById('s-conv').textContent=leads.filter(l=>l.status==='Converted').length;
+  document.getElementById('s-lost').textContent=leads.filter(l=>l.status==='Lost').length;
+  renderCharts();renderReminderList();
+  const recent=[...leads].sort((a,b)=>b.createdAt-a.createdAt).slice(0,5);
+  document.getElementById('rc-count').textContent=`(${leads.length})`;
+  const el=document.getElementById('recent-list');
+  if(!recent.length){el.innerHTML=`<div class="empty"><div class="empty-icon">📭</div><h3>No leads yet</h3><p>Tap + to add your first lead</p></div>`;return;}
+  el.innerHTML=recent.map(l=>renderCard(l)).join('');
+}
+
+function renderCharts(){renderBarChart();renderDonutChart();}
+function renderBarChart(){
+  const statuses=['New','Contacted','Converted','Lost'],colors=['var(--blue)','var(--yellow)','var(--green)','var(--red)'];
+  const counts=statuses.map(s=>leads.filter(l=>l.status===s).length),max=Math.max(...counts,1);
+  const el=document.getElementById('bar-chart');if(!el)return;
+  el.innerHTML=statuses.map((s,i)=>`<div class="bar-col"><div class="bar-val">${counts[i]}</div><div class="bar-fill" style="height:${Math.max(4,(counts[i]/max)*72)}px;background:${colors[i]};opacity:.85"></div><div class="bar-label">${s}</div></div>`).join('');
+}
+function renderDonutChart(){
+  const canvas=document.getElementById('donut-canvas');if(!canvas)return;
+  const ctx=canvas.getContext('2d');const sources={};
+  leads.forEach(l=>{sources[l.source]=(sources[l.source]||0)+1;});
+  const entries=Object.entries(sources).sort((a,b)=>b[1]-a[1]),total=leads.length||1;
+  const colors=['#c9a84c','#60a5fa','#22c55e','#f59e0b','#ef4444','#a78bfa'];
+  ctx.clearRect(0,0,90,90);let angle=-Math.PI/2;
+  entries.forEach(([,cnt],i)=>{const slice=(cnt/total)*Math.PI*2;ctx.beginPath();ctx.moveTo(45,45);ctx.arc(45,45,38,angle,angle+slice);ctx.closePath();ctx.fillStyle=colors[i%colors.length];ctx.fill();angle+=slice;});
+  ctx.beginPath();ctx.arc(45,45,22,0,Math.PI*2);
+  ctx.fillStyle=getComputedStyle(document.documentElement).getPropertyValue('--bg2').trim()||'#111113';ctx.fill();
+  const leg=document.getElementById('donut-legend');if(!leg)return;
+  leg.innerHTML=entries.slice(0,5).map(([src,cnt],i)=>`<div class="donut-item"><div class="donut-dot" style="background:${colors[i%colors.length]}"></div><div class="donut-name">${esc(src)}</div><div class="donut-pct">${Math.round(cnt/total*100)}%</div></div>`).join('');
+}
+
+function renderReminderList(){
+  const now=Date.now(),el=document.getElementById('reminder-list');
+  const upcoming=leads.filter(l=>l.reminder&&new Date(l.reminder.dt).getTime()>now).sort((a,b)=>new Date(a.reminder.dt)-new Date(b.reminder.dt)).slice(0,3);
+  if(!upcoming.length){el.innerHTML=`<div style="font-size:.78rem;color:var(--text3);padding:.5rem 0 .25rem">No upcoming reminders</div>`;return;}
+  el.innerHTML=upcoming.map(l=>`<div class="activity-card" style="margin-bottom:.5rem"><div style="display:flex;align-items:center;gap:.65rem"><span style="font-size:1.1rem">🔔</span><div><div style="font-size:.82rem;font-weight:600;color:var(--text)">${esc(l.name)}</div><div style="font-size:.72rem;color:var(--gold)">${fmtDt(l.reminder.dt)}</div>${l.reminder.note?`<div style="font-size:.72rem;color:var(--text3)">${esc(l.reminder.note)}</div>`:''}</div></div></div>`).join('');
+}
+function checkReminders(){const now=Date.now();leads.forEach(l=>{if(l.reminder&&!l.reminder.fired){const dt=new Date(l.reminder.dt).getTime();if(dt<=now+60000&&dt>now-86400000){toast(`🔔 ${l.name} — ${l.reminder.note||'Follow up'}`,'gold');l.reminder.fired=true;saveData();}}});setTimeout(checkReminders,60000);}
+
+function renderLeads(){
+  const q=(document.getElementById('srch')?.value||'').toLowerCase(),flt=document.getElementById('flt')?.value||'';
+  let list=[...leads].sort((a,b)=>b.createdAt-a.createdAt);
+  if(flt)list=list.filter(l=>l.status===flt);
+  if(q)list=list.filter(l=>l.name.toLowerCase().includes(q)||l.email.toLowerCase().includes(q)||(l.company||'').toLowerCase().includes(q));
+  const el=document.getElementById('leads-list');
+  if(!list.length){el.innerHTML=`<div class="empty"><div class="empty-icon">🔍</div><h3>No results</h3><p>Try different search or filter</p></div>`;return;}
+  el.innerHTML=list.map(l=>renderCard(l)).join('');
+}
+function onSearch(){clearTimeout(searchTimer);searchTimer=setTimeout(renderLeads,280);}
+
+function renderCard(l){
+  const hasRem=l.reminder&&l.reminder.dt&&!l.reminder.fired;
+  return `<div class="lead-card${hasRem?' has-reminder':''}" id="card-${l.id}">
+    <div class="lc-top">
+      <div style="flex:1;min-width:0"><div class="lc-name">${esc(l.name)}</div>${l.company?`<div class="lc-company">🏢 ${esc(l.company)}</div>`:''}</div>
+      <div class="lc-actions">
+        <button class="btn-icon" onclick="openTimeline('${l.id}')" title="Timeline">📝</button>
+        <button class="btn-icon" onclick="openReminder('${l.id}')" title="Reminder">🔔</button>
+        <button class="btn-icon" onclick="editLead('${l.id}')" title="Edit">✏️</button>
+        <button class="btn-icon del" onclick="confirmDel('${l.id}','${esc(l.name)}')" title="Delete">🗑️</button>
+      </div>
+    </div>
+    <div class="lc-email">📧 ${esc(l.email)}</div>
+    <div class="lc-phone">📞 ${esc(l.phone)}</div>
+    ${l.notes?`<div class="lc-notes">"${esc(l.notes)}"</div>`:''}
+    <div class="lc-meta">
+      <select class="status-sel ${l.status}" onchange="quickStatus('${l.id}',this)">${['New','Contacted','Converted','Lost'].map(s=>`<option${s===l.status?' selected':''}>${s}</option>`).join('')}</select>
+      <span class="source-tag">${esc(l.source)}</span>
+      <span style="font-size:.68rem;color:var(--text3)">${timeAgo(l.createdAt)}</span>
+      ${hasRem?`<span style="font-size:.67rem;color:var(--gold)">🔔 ${fmtDt(l.reminder.dt)}</span>`:''}
+    </div>
+  </div>`;
+}
+
+function quickStatus(id,sel){
+  const lead=leads.find(l=>l.id===id);if(!lead)return;
+  const prev=lead.status;lead.status=sel.value;sel.className=`status-sel ${sel.value}`;
+  if(!lead.timeline)lead.timeline=[];lead.timeline.push({type:'status',time:Date.now(),text:`Status: ${prev} → ${sel.value}`});
+  saveData();toast(`Status → ${sel.value} ✓`,'ok');if(currentPage==='dashboard')renderDashboard();
+}
+
+function renderAnalytics(){
+  const total=leads.length||1,conv=leads.filter(l=>l.status==='Converted').length,active=leads.filter(l=>l.status==='New'||l.status==='Contacted').length;
+  document.getElementById('an-convrate').textContent=Math.round(conv/total*100)+'%';
+  document.getElementById('an-active').textContent=active;
+  renderTrendChart();renderSourcePerf();
+}
+function renderTrendChart(){
+  const canvas=document.getElementById('trend-canvas');if(!canvas)return;
+  canvas.width=canvas.parentElement.clientWidth||400;
+  const ctx=canvas.getContext('2d');ctx.clearRect(0,0,canvas.width,canvas.height);
+  const months=[],now=new Date();
+  for(let i=5;i>=0;i--){const d=new Date(now.getFullYear(),now.getMonth()-i,1);months.push({label:d.toLocaleDateString('en-IN',{month:'short'}),start:d.getTime(),end:new Date(d.getFullYear(),d.getMonth()+1,1).getTime()});}
+  const counts=months.map(m=>leads.filter(l=>l.createdAt>=m.start&&l.createdAt<m.end).length);
+  const max=Math.max(...counts,1),W=canvas.width,H=90,pad=24;
+  const step=(W-pad*2)/(months.length-1),pts=months.map((_,i)=>({x:pad+i*step,y:H-14-(counts[i]/max)*(H-28)}));
+  const gc=isDark?'#c9a84c':'#a07830',tc=isDark?'rgba(255,255,255,.22)':'rgba(0,0,0,.28)';
+  ctx.beginPath();ctx.moveTo(pts[0].x,H-14);pts.forEach(p=>ctx.lineTo(p.x,p.y));ctx.lineTo(pts[pts.length-1].x,H-14);ctx.closePath();
+  const grad=ctx.createLinearGradient(0,0,0,H);grad.addColorStop(0,isDark?'rgba(201,168,76,.25)':'rgba(160,120,48,.15)');grad.addColorStop(1,'rgba(201,168,76,.01)');
+  ctx.fillStyle=grad;ctx.fill();
+  ctx.beginPath();pts.forEach((p,i)=>i?ctx.lineTo(p.x,p.y):ctx.moveTo(p.x,p.y));
+  ctx.strokeStyle=gc;ctx.lineWidth=2;ctx.lineJoin='round';ctx.stroke();
+  pts.forEach((p,i)=>{ctx.beginPath();ctx.arc(p.x,p.y,3.5,0,Math.PI*2);ctx.fillStyle=gc;ctx.fill();ctx.fillStyle=tc;ctx.font='9px DM Sans,sans-serif';ctx.textAlign='center';ctx.fillText(months[i].label,p.x,H);});
+}
+function renderSourcePerf(){
+  const sources={};leads.forEach(l=>{sources[l.source]=(sources[l.source]||0)+1;});
+  const total=leads.length||1,sorted=Object.entries(sources).sort((a,b)=>b[1]-a[1]);
+  document.getElementById('source-perf').innerHTML=sorted.map(([src,cnt])=>`
+    <div style="display:flex;align-items:center;gap:.75rem;margin-bottom:.6rem">
+      <div style="font-size:.75rem;color:var(--text2);width:90px;flex-shrink:0">${esc(src)}</div>
+      <div style="flex:1;height:6px;background:var(--bg3);border-radius:99px;overflow:hidden"><div style="height:100%;width:${cnt/total*100}%;background:var(--gold);border-radius:99px;transition:width .7s cubic-bezier(.22,1,.36,1)"></div></div>
+      <div style="font-size:.72rem;color:var(--text3);font-family:'JetBrains Mono',monospace;width:20px;text-align:right">${cnt}</div>
+    </div>`).join('');
+}
+
+function renderActivity(){
+  const el=document.getElementById('activity-list');
+  const sorted=[...leads].sort((a,b)=>b.createdAt-a.createdAt);
+  if(!sorted.length){el.innerHTML=`<div class="empty"><div class="empty-icon">📝</div><h3>No activity yet</h3></div>`;return;}
+  el.innerHTML=sorted.map(l=>{
+    const tl=(l.timeline||[]).slice().reverse().slice(0,3);
+    return `<div class="activity-card"><div class="act-lead-name">${esc(l.name)}<span class="badge ${badgeClass(l.status)}">${l.status}</span></div>${tl.map(t=>`<div class="tl-item"><div class="tl-dot ${t.type}"></div><div class="tl-content"><div class="tl-action">${esc(t.text)}</div><div class="tl-time">${timeAgo(t.time)}</div></div></div>`).join('')}${(l.timeline||[]).length>3?`<div style="font-size:.7rem;color:var(--gold);cursor:pointer;margin-top:.3rem" onclick="openTimeline('${l.id}')">View full history →</div>`:''}</div>`;
+  }).join('');
+}
+
+function openTimeline(id){
+  const l=leads.find(l=>l.id===id);if(!l)return;
+  document.getElementById('tl-lead-name').textContent=l.name+' — Timeline';
+  const tl=(l.timeline||[{type:'created',time:l.createdAt,text:'Lead created'}]).slice().reverse();
+  document.getElementById('tl-body').innerHTML=`
+    <div style="margin-bottom:.75rem">${tl.map(t=>`<div class="tl-item"><div class="tl-dot ${t.type}"></div><div class="tl-content"><div class="tl-action">${esc(t.text)}</div><div class="tl-time">${timeAgo(t.time)}</div></div></div>`).join('')}</div>
+    <div style="border-top:1px solid var(--border);padding-top:.85rem">
+      <div style="font-size:.68rem;font-weight:700;color:var(--gold);text-transform:uppercase;letter-spacing:.09em;margin-bottom:.5rem">Add Note</div>
+      <div style="display:flex;gap:.5rem">
+        <input type="text" id="tl-new-note" placeholder="e.g. Sent proposal, had call…" style="flex:1;padding:.55rem .85rem;border:1px solid var(--border);border-radius:8px;background:var(--bg3);color:var(--text);font-size:.82rem;outline:none" onfocus="this.style.borderColor='var(--gold)'" onblur="this.style.borderColor='var(--border)'"/>
+        <button onclick="addTimelineNote('${l.id}')" style="padding:.55rem .95rem;background:var(--gold);color:#0a0a0b;border-radius:8px;font-size:.78rem;font-weight:700;white-space:nowrap">Add</button>
+      </div>
+    </div>`;
+  document.getElementById('timeline-sheet').classList.add('open');
+}
+function closeTimeline(){document.getElementById('timeline-sheet').classList.remove('open');}
+function tlBgClick(e){if(e.target===e.currentTarget)closeTimeline();}
+function addTimelineNote(id){
+  const inp=document.getElementById('tl-new-note'),note=inp.value.trim();if(!note)return;
+  const l=leads.find(l=>l.id===id);if(!l)return;
+  if(!l.timeline)l.timeline=[];l.timeline.push({type:'note',time:Date.now(),text:note});saveData();inp.value='';
+  openTimeline(id);toast('Activity added ✓','ok');if(currentPage==='activity')renderActivity();
+}
+
+function openReminder(id){
+  const l=leads.find(l=>l.id===id);if(!l)return;reminderLeadId=id;
+  document.getElementById('rem-lead-name').textContent=l.name;
+  document.getElementById('rem-datetime').value=l.reminder?.dt||'';
+  document.getElementById('rem-note').value=l.reminder?.note||'';
+  document.getElementById('reminder-sheet').classList.add('open');
+}
+function closeReminder(){document.getElementById('reminder-sheet').classList.remove('open');reminderLeadId=null;}
+function remBgClick(e){if(e.target===e.currentTarget)closeReminder();}
+function saveReminder(){
+  const l=leads.find(l=>l.id===reminderLeadId);if(!l)return;
+  const dt=document.getElementById('rem-datetime').value,note=document.getElementById('rem-note').value.trim();
+  if(!dt){toast('Pick a date & time','err');return;}
+  l.reminder={dt,note,fired:false};
+  if(!l.timeline)l.timeline=[];l.timeline.push({type:'note',time:Date.now(),text:`Reminder set for ${fmtDt(dt)}`});
+  saveData();closeReminder();toast('Reminder set 🔔','gold');
+  if(currentPage==='dashboard')renderDashboard();if(currentPage==='leads')renderLeads();
+}
+
+function openSheet(lead=null){
+  document.getElementById('sheet-title').textContent=lead?'Edit Lead':'Add Lead';
+  document.getElementById('f-id').value=lead?.id||'';
+  document.getElementById('f-name').value=lead?.name||'';
+  document.getElementById('f-email').value=lead?.email||'';
+  document.getElementById('f-phone').value=lead?.phone||'';
+  document.getElementById('f-company').value=lead?.company||'';
+  document.getElementById('f-source').value=lead?.source||'Website';
+  document.getElementById('f-status').value=lead?.status||'New';
+  document.getElementById('f-notes').value=lead?.notes||'';
+  ['name','email','phone'].forEach(f=>document.getElementById(`e-${f}`).textContent='');
+  document.getElementById('lead-sheet').classList.add('open');
+  setTimeout(()=>document.getElementById('f-name').focus(),300);
+}
+function closeSheet(){document.getElementById('lead-sheet').classList.remove('open');}
+function sheetBgClick(e){if(e.target===e.currentTarget)closeSheet();}
+function editLead(id){const l=leads.find(l=>l.id===id);if(l)openSheet(l);}
+function saveLead(){
+  const name=document.getElementById('f-name').value.trim(),email=document.getElementById('f-email').value.trim(),phone=document.getElementById('f-phone').value.trim();
+  let ok=true;
+  const setE=(f,m)=>{document.getElementById(`e-${f}`).textContent=m;ok=false;},clrE=(f)=>{document.getElementById(`e-${f}`).textContent='';};
+  name.length<2?setE('name','Min 2 characters'):clrE('name');
+  !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)?setE('email','Valid email required'):clrE('email');
+  phone.length<7?setE('phone','Valid phone required'):clrE('phone');
+  if(!ok)return;
+  const id=document.getElementById('f-id').value;
+  const payload={name,email,phone,company:document.getElementById('f-company').value.trim(),source:document.getElementById('f-source').value,status:document.getElementById('f-status').value,notes:document.getElementById('f-notes').value.trim()};
+  if(id){const idx=leads.findIndex(l=>l.id===id);if(idx>-1){if(!leads[idx].timeline)leads[idx].timeline=[];leads[idx].timeline.push({type:'note',time:Date.now(),text:'Lead details updated'});leads[idx]={...leads[idx],...payload};}toast('Lead updated ✓','ok');}
+  else{leads.unshift({id:uid(),...payload,createdAt:Date.now(),timeline:[{type:'created',time:Date.now(),text:'Lead created'}]});toast('Lead added ✓','ok');}
+  saveData();closeSheet();if(currentPage==='dashboard')renderDashboard();if(currentPage==='leads')renderLeads();
+}
+
+function confirmDel(id,name){deletingId=id;document.getElementById('c-name').textContent=name;document.getElementById('c-ok').onclick=doDelete;document.getElementById('confirm-sheet').classList.add('open');}
+function closeConfirm(){document.getElementById('confirm-sheet').classList.remove('open');deletingId=null;}
+function confirmBgClick(e){if(e.target===e.currentTarget)closeConfirm();}
+function doDelete(){if(!deletingId)return;leads=leads.filter(l=>l.id!==deletingId);saveData();closeConfirm();toast('Lead deleted','inf');if(currentPage==='dashboard')renderDashboard();if(currentPage==='leads')renderLeads();}
+
+function exportCSV(){
+  const q=(document.getElementById('srch')?.value||'').toLowerCase(),flt=document.getElementById('flt')?.value||'';
+  let list=[...leads].sort((a,b)=>b.createdAt-a.createdAt);
+  if(flt)list=list.filter(l=>l.status===flt);if(q)list=list.filter(l=>l.name.toLowerCase().includes(q)||l.email.toLowerCase().includes(q)||(l.company||'').toLowerCase().includes(q));
+  const headers=['Name','Company','Email','Phone','Source','Status','Notes','Created'];
+  const rows=list.map(l=>[l.name,l.company||'',l.email,l.phone,l.source,l.status,l.notes||'',new Date(l.createdAt).toLocaleDateString('en-IN')]);
+  const csv=[headers,...rows].map(r=>r.map(v=>`"${String(v).replace(/"/g,'""')}"`).join(',')).join('\n');
+  const blob=new Blob([csv],{type:'text/csv'}),url=URL.createObjectURL(blob),a=document.createElement('a');
+  a.href=url;a.download=`leadflow_${Date.now()}.csv`;a.click();URL.revokeObjectURL(url);toast(`Exported ${list.length} leads 📤`,'gold');
+}
+
+tryAutoLogin();
+</script>
+</body>
+</html>
